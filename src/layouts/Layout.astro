@@ -1,23 +1,70 @@
-<!doctype html>
-<html lang="en">
+---
+import '../styles/global.css'; // Mantenemos tu archivo de estilos
+
+export interface Props {
+	title?: string;
+	description?: string;
+	image?: string;
+}
+
+const { 
+	title = "A Fuego Restaurante | El mejor pollo a la brasa en Lurín", 
+	description = "Piel extra crujiente, papas doradas y fuego de leña. La sazón secreta que nos hace únicos. Pide tu delivery directo aquí.",
+	image = "/pollo_enterito.png" // Esta es la imagen que saldrá en WhatsApp
+} = Astro.props;
+
+// Cambia esta URL por el dominio final de tu web
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://afuego-portafolio.web.app/');
+---
+
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
 	<head>
-		<meta charset="utf-8" />
+		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		
+		<!-- Favicon personalizado -->
+		<link rel="icon" type="image/png" href="/afuego.png" />
+		
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		
+		<!-- SEO Básico -->
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalURL} />
+
+		<!-- Open Graph / WhatsApp / Facebook -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={new URL(image, canonicalURL)} />
+
+		<!-- Twitter -->
+		<meta property="twitter:card" content="summary_large_image" />
+		<meta property="twitter:url" content={canonicalURL} />
+		<meta property="twitter:title" content={title} />
+		<meta property="twitter:description" content={description} />
+		<meta property="twitter:image" content={new URL(image, canonicalURL)} />
 	</head>
-	<body>
+	<body class="bg-[#030303] text-white selection:bg-orange-500 selection:text-white">
 		<slot />
 	</body>
 </html>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
+<style is:global>
+	/* Estilos globales de la barra de desplazamiento */
+	::-webkit-scrollbar {
+		width: 10px;
+	}
+	::-webkit-scrollbar-track {
+		background: #050505;
+	}
+	::-webkit-scrollbar-thumb {
+		background: #222;
+		border-radius: 5px;
+	}
+	::-webkit-scrollbar-thumb:hover {
+		background: #ea580c; /* Naranja A Fuego */
 	}
 </style>

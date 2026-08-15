@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Términos y Condiciones | A Fuego">
+  <header class="w-full fixed top-0 z-50 px-6 py-4 backdrop-blur-xl bg-[#050505]/90 border-b border-orange-500/10 flex justify-between items-center">
+    <a href="/" class="cursor-pointer hover:scale-105 transition-transform">
+      <img src="/logo.png" alt="A Fuego Logo" class="h-10 w-auto" />
+    </a>
+    <a href="/" class="text-gray-400 hover:text-orange-500 font-bold text-sm transition-colors">Volver al Menú</a>
+  </header>
+
+  <main class="min-h-screen bg-[#030303] pt-32 pb-20 px-6">
+    <div class="max-w-4xl mx-auto bg-[#0a0a0a] rounded-[2rem] p-8 md:p-12 border border-white/5 shadow-2xl">
+      <h1 class="text-4xl md:text-5xl font-black text-white mb-4">Términos y Condiciones</h1>
+      <p class="text-orange-500 font-bold tracking-widest uppercase text-sm mb-10">Condiciones de servicio y delivery</p>
+
+      <div class="space-y-8 text-gray-400 leading-relaxed text-sm md:text-base">
+        <section>
+          <h2 class="text-2xl font-bold text-white mb-3">1. Zonas de Reparto (Delivery)</h2>
+          <p>Nuestro servicio de entrega a domicilio cubre el distrito de Lurín y zonas aledañas sujetas a validación mediante nuestro canal de WhatsApp. Zonas fuera de cobertura podrán optar por el recojo en tienda.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-bold text-white mb-3">2. Horarios de Atención</h2>
+          <p>La recepción de pedidos a través de nuestra web y WhatsApp está sujeta a los horarios de operación del restaurante. Los pedidos realizados fuera de este horario no serán procesados hasta el siguiente turno de atención.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-bold text-white mb-3">3. Medios de Pago</h2>
+          <p>Aceptamos pagos mediante transferencia (Yape, Plin), pago con tarjeta (Visa, Mastercard) y efectivo. Para pagos en efectivo con cambio, el cliente debe especificarlo al momento de hacer el pedido por WhatsApp.</p>
+        </section>
+
+        <section>
+          <h2 class="text-2xl font-bold text-white mb-3">4. Cancelaciones</h2>
+          <p>Dado que nuestros productos son perecibles y se preparan al momento, las cancelaciones solo serán aceptadas si el pedido aún no ha ingresado al proceso de preparación en cocina o despacho.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  html { scroll-behavior: smooth; }
+</style>

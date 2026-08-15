@@ -1,0 +1,75 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Libro de Reclamaciones | A Fuego">
+  <header class="w-full fixed top-0 z-50 px-6 py-4 backdrop-blur-xl bg-[#050505]/90 border-b border-orange-500/10 flex justify-between items-center">
+    <a href="/" class="cursor-pointer hover:scale-105 transition-transform">
+      <img src="/logo.png" alt="A Fuego Logo" class="h-10 w-auto" />
+    </a>
+    <a href="/" class="text-gray-400 hover:text-orange-500 font-bold text-sm transition-colors">Volver al Menú</a>
+  </header>
+
+  <main class="min-h-screen bg-[#030303] pt-32 pb-20 px-6">
+    <div class="max-w-3xl mx-auto bg-[#0a0a0a] rounded-[2rem] p-8 md:p-12 border border-white/5 shadow-2xl">
+      
+      <div class="flex items-center gap-4 mb-6">
+        <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+          <svg class="w-8 h-8 text-black" fill="currentColor" viewBox="0 0 24 24"><path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/></svg>
+        </div>
+        <h1 class="text-3xl md:text-4xl font-black text-white">Libro de Reclamaciones</h1>
+      </div>
+      
+      <p class="text-gray-400 text-sm mb-10">Conforme a lo establecido en el Código de Protección y Defensa del Consumidor, esta institución cuenta con un Libro de Reclamaciones Virtual a su disposición.</p>
+
+      <form class="flex flex-col gap-6" onsubmit="event.preventDefault(); alert('Reclamo registrado exitosamente. Nos comunicaremos con usted.');">
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex flex-col gap-2">
+            <label class="text-white text-sm font-bold uppercase tracking-wider">Nombre Completo</label>
+            <input type="text" required class="bg-[#121212] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors" placeholder="Ej. Juan Pérez">
+          </div>
+          <div class="flex flex-col gap-2">
+            <label class="text-white text-sm font-bold uppercase tracking-wider">DNI / CE</label>
+            <input type="text" required class="bg-[#121212] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors" placeholder="Número de documento">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="flex flex-col gap-2">
+            <label class="text-white text-sm font-bold uppercase tracking-wider">Teléfono</label>
+            <input type="tel" required class="bg-[#121212] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors" placeholder="+51 999 999 999">
+          </div>
+          <div class="flex flex-col gap-2">
+            <label class="text-white text-sm font-bold uppercase tracking-wider">Correo Electrónico</label>
+            <input type="email" required class="bg-[#121212] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors" placeholder="correo@ejemplo.com">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2 mt-4">
+          <label class="text-white text-sm font-bold uppercase tracking-wider">Tipo</label>
+          <div class="flex gap-4">
+            <label class="flex items-center gap-2 text-gray-400 cursor-pointer hover:text-white transition-colors"><input type="radio" name="tipo" value="reclamo" checked class="accent-orange-500"> Reclamo (Disconformidad relacionada a los productos o servicios)</label>
+          </div>
+          <div class="flex gap-4 mt-2">
+            <label class="flex items-center gap-2 text-gray-400 cursor-pointer hover:text-white transition-colors"><input type="radio" name="tipo" value="queja" class="accent-orange-500"> Queja (Disconformidad no relacionada a los productos o servicios)</label>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-2 mt-4">
+          <label class="text-white text-sm font-bold uppercase tracking-wider">Detalle de su solicitud</label>
+          <textarea required rows="4" class="bg-[#121212] border border-white/10 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-orange-500 transition-colors resize-none" placeholder="Explique brevemente lo sucedido..."></textarea>
+        </div>
+
+        <button type="submit" class="mt-4 bg-gradient-to-r from-orange-500 to-red-600 text-white font-black uppercase tracking-widest py-4 rounded-xl hover:shadow-[0_0_20px_rgba(234,88,12,0.4)] hover:-translate-y-1 transition-all duration-300">
+          Enviar Formulario
+        </button>
+
+      </form>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  html { scroll-behavior: smooth; }
+</style>
